@@ -33,9 +33,9 @@ jobs:
           ruby-version: "3.1"
           bundler-cache: true
         env:
-            # Only posix-spawn, make warning-as-error as warning
-            BUNDLE_BUILD__POSIX-SPAWN: --with-cflags=-Wno-error
-          
+          # 仅对 posix-spawn 生效，抑制函数指针类型不兼容的错误
+          BUNDLE_BUILD__POSIX-SPAWN: --with-cflags=-Wno-incompatible-function-pointer-types
+
       - name: Get Pages url
         id: pages
         uses: actions/configure-pages@v4
