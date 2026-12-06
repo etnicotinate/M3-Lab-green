@@ -33,10 +33,24 @@ jobs:
           ruby-version: "3.1"
           bundler-cache: false   # 关键：关闭自动缓存安装
 
+      - name: Patch posix-spawn for GCC 14 compatibility
+        run: |
+          # 1. 先下载 gem，但不安装
+          gem fetch posix-spawn -v 0.3.15
+          # 2. 解压 gem 包
+          gem unpack posix-spawn-0.3.15.gem
+          # 3. 使用 sed 命令修正源文件中的类型不匹配问题
+          sed -i 's/rb_hash_foreach(options, posixspawn_file_actions_operations_iter, (VALUE)fops);/rb_hash_foreach(options, (rb_foreach_func*)posixspawn_file_actions_operations_iter, (VALUE)fops);/' posix-spawn-0.3.15/ext/posix-spawn.c
+          # 4. 重新打包成 gem 文件，覆盖原来的包
+          gem build posix-spawn-0.3.15.gemspec
+          # 5. 清理临时文件
+          rm -rf posix-spawn-0.3.15 posix-spawn-0.3.15.gem
+
       - name: Configure Bundler for posix-spawn
         run: |
           bundle config set --local path vendor/bundle
-          bundle config set --local build.posix-spawn --with-cflags="-Wno-incompatible-function-pointer-types"
+          # 下面这行配置其实可以删掉了，因为补丁已经从根源修复了问题
+          # bundle config set --local build.posix-spawn --with-cflags="-Wno-incompatible-function-pointer-types"
 
       - name: Pre-install posix-spawn with workaround
         run: gem install posix-spawn -v 0.3.15 -- --with-cflags="-Wno-incompatible-function-pointer-types"
