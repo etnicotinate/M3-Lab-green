@@ -84,7 +84,7 @@ We work with a wide range of outstanding groups from around the world, and we're
 
 {% include section.html background="images/background.bac.jpg" dark=true %}
 
-## Gallery
+## WE LIKE 2 PARTY (Gallery)
 
 Our team thrives on collaboration across disciplines and institutions, bringing together innovative ideas and diverse perspectives to tackle the challenges of Multiscale Modeling and Machine Learning. Whether you’re interested in joining us or learning more about our research, we encourage you to explore the exciting work we’re doing.
 
@@ -92,12 +92,17 @@ Our team thrives on collaboration across disciplines and institutions, bringing 
 
 {% capture content %}
 
-{% include figure.html image="team/photos/dinner.jpg" %}
-{% include figure.html image="team/photos/teachers-day.png" %}
-{% include figure.html image="team/photos/group-meeting.jpg" %}
-{% include figure.html image="team/photos/group-eating.jpg" %}
-{% include figure.html image="team/photos/all.jpg" %}
-{% include figure.html image="team/photos/group.jpg" %}
+{% include figure.html image="team/photos/group/group-dinner_2026-Jul.jpg" %}
+{% include figure.html image="team/photos/group/teacher-day_2026.jpg" %}
+{% include figure.html image="team/photos/group/group-dinner_2026-Sep.jpg" %}
+{% include figure.html image="team/photos/Feilong_leave.jpg.jpg" %}
+
+{% include figure.html image="team/photos/group/Niu-New_dinner.jpg" %}
+{% include figure.html image="team/photos/group/teachers-day_2025.png" %}
+{% include figure.html image="team/photos/group/group-meeting_2025.jpg" %}
+{% include figure.html image="team/photos/group/group-eating.jpg" %}
+{% include figure.html image="team/photos/group/EIT_MSE_platform1.jpg" %}
+{% include figure.html image="team/photos/group/EIT_MSE_platform2.jpg" %}
 <!-- {% include figure.html image="team/photos/teachers.jpg" %}
 {% include figure.html image="team/photos/conference.jpg" %} -->
 
