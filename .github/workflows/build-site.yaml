@@ -31,11 +31,16 @@ jobs:
         uses: ruby/setup-ruby@v1
         with:
           ruby-version: "3.1"
-          bundler-cache: true
-        env:
-          # 仅对 posix-spawn 生效，抑制函数指针类型不兼容的错误
-          BUNDLE_BUILD__POSIX-SPAWN: --with-cflags=-Wno-incompatible-function-pointer-types
+          bundler-cache: false   # 关键：关闭自动缓存安装
 
+      - name: Configure Bundler for posix-spawn
+        run: |
+          bundle config set --local path vendor/bundle
+          bundle config set --local build.posix-spawn --with-cflags="-Wno-incompatible-function-pointer-types"
+      
+      - name: Install dependencies
+        run: bundle install --jobs 4
+        
       - name: Get Pages url
         id: pages
         uses: actions/configure-pages@v4
