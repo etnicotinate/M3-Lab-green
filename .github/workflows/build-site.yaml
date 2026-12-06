@@ -32,7 +32,10 @@ jobs:
         with:
           ruby-version: "3.1"
           bundler-cache: true
-
+        env:
+            # Only posix-spawn, make warning-as-error as warning
+            BUNDLE_BUILD__POSIX-SPAWN: --with-cflags=-Wno-error
+          
       - name: Get Pages url
         id: pages
         uses: actions/configure-pages@v4
