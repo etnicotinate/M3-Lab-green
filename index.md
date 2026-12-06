@@ -2,13 +2,24 @@
 title: Home
 size: wide
 ---
+<style>
+  .img-photo {
+    width: 50%; 
+    height: auto; 
+  }
+
+
+</style>
 
 <div class="home-page">
   <section class="home-hero" aria-labelledby="home-title">
     <div class="home-hero-copy">
       <p class="home-kicker">Multiscale Modeling Materials Lab</p>
       <h1 id="home-title">Welcome to the M<sup>3</sup>-Lab</h1>
-      <img src="{{ "/images/Best-teacher_2026.png" | relative_url }}" alt="THE TREASURE TEACHER PRIZE OF M3 LAB 2026">
+      <img src="{{ "/images/Best-teacher_2026.png" | relative_url }}" alt="THE TREASURE TEACHER PRIZE OF M3 LAB 2026" class="img-photo">
+
+      <p><br></p>
+      <p><br></p>
       <p>We use modeling and simulation to understand, design, and improve materials across multiple length and time scales.</p>
       <a class="text-link" href="{{ "/research/" | relative_url }}">Explore our research <span aria-hidden="true">&#8594;</span></a>
     </div>
