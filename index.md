@@ -7,6 +7,7 @@ size: wide
   <section class="home-hero" aria-labelledby="home-title">
     <div class="home-hero-copy">
       <p class="home-kicker">Multiscale Modeling Materials Lab</p>
+      <img src="{{ "team/images/Best-teacher_2026.png" | relative_url }}" alt="Illustration of understanding materials">
       <h1 id="home-title">Welcome to the M<sup>3</sup>-Lab</h1>
       <p>We use modeling and simulation to understand, design, and improve materials across multiple length and time scales.</p>
       <a class="text-link" href="{{ "/research/" | relative_url }}">Explore our research <span aria-hidden="true">&#8594;</span></a>
