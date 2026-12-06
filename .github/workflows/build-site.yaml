@@ -31,7 +31,16 @@ jobs:
         uses: ruby/setup-ruby@v1
         with:
           ruby-version: "3.1"
-          bundler-cache: true
+          bundler-cache: false          # 关闭自动安装，改为手动控制
+
+      - name: Configure Bundler for posix-spawn
+        run: |
+          bundle config set --local path vendor/bundle
+          # 关键修正：使用 GCC 能识别的标志名（去掉 "function-"）
+          bundle config set --local build.posix-spawn --with-cflags="-Wno-incompatible-pointer-types"
+
+      - name: Install dependencies
+        run: bundle install --jobs 4
 
       - name: Get Pages url
         id: pages
