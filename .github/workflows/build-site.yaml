@@ -37,7 +37,10 @@ jobs:
         run: |
           bundle config set --local path vendor/bundle
           bundle config set --local build.posix-spawn --with-cflags="-Wno-incompatible-function-pointer-types"
-      
+
+      - name: Pre-install posix-spawn with workaround
+        run: gem install posix-spawn -v 0.3.15 -- --with-cflags="-Wno-incompatible-function-pointer-types"
+        
       - name: Install dependencies
         run: bundle install --jobs 4
         
