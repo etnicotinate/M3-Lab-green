@@ -92,6 +92,7 @@ Our team thrives on collaboration across disciplines and institutions, bringing 
 
 {% capture content %}
 
+{% include figure.html image="team/photos/group/Yuyao_20261205.jpg" %}
 {% include figure.html image="team/photos/group/group-dinner_2026-Jul.jpg" %}
 {% include figure.html image="team/photos/group/teacher-day_2026.jpg" %}
 {% include figure.html image="team/photos/group/group-dinner_2026-Sep.jpg" %}

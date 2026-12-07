@@ -73,6 +73,11 @@ Our M3-Lab (Multiscale Modeling Materials Lab) led by Prof. Wang Shuo is located
 
 ## Team culture
 
+      <img src="{{ "/images/Best-teacher_2026.png" | relative_url }}" alt="THE TREASURE TEACHER PRIZE OF M3 LAB 2026" class="img-photo">
+
+      <p><br></p>
+      <p><br></p>
+      
 - Our Core values: "**正直善良，勤勉认真**" (Honest in heart, kind in soul; hard in work, true in deed)
 - Our development philosophy: "**坚持长期主义，共创未来**" (Think long, create together.)
 
